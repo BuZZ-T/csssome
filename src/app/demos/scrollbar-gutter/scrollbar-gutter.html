@@ -1,0 +1,105 @@
+<section class="demo">
+  <header class="demo__header">
+    <div class="demo__header-text">
+      <h1 class="demo__title">Scrollbar Gutter</h1>
+      <p class="demo__desc">
+        Use <code>scrollbar-gutter</code> to reserve space for a classic scrollbar, so your layout
+        doesn&#39;t shift when a scrollbar appears or disappears.
+      </p>
+      <app-support-box
+        chromeVersion="94"
+        edgeVersion="94"
+        firefoxVersion="97"
+        safariVersion="18.2"
+        baseline="Newly available"
+        caniuseUrl="https://caniuse.com/css-scrollbar-gutter"
+        mdnUrl="https://developer.mozilla.org/docs/Web/CSS/Reference/Properties/scrollbar-gutter"
+      ></app-support-box>
+      <div class="demo__subnav" role="tablist" aria-label="scrollbar-gutter value">
+        @for (mode of modes; track mode.id) {
+          <button
+            type="button"
+            class="demo__subnav-item"
+            [class.demo__subnav-item--active]="selectedMode().id === mode.id"
+            (click)="selectMode(mode)"
+          >
+            <span class="demo__subnav-label">scrollbar-gutter</span>
+            <strong>{{ mode.id }}</strong>
+          </button>
+        }
+      </div>
+    </div>
+    <div class="demo__code-block">
+      <pre><code>.scroll-area &#123;
+  overflow-y: auto;
+  scrollbar-gutter: {{ selectedMode().id }};
+&#125;</code></pre>
+    </div>
+  </header>
+
+  <div class="demo__surface">
+    <p class="sg-description">{{ selectedMode().description }}</p>
+
+    <div class="sg-panels">
+      <div class="sg-panel">
+        <h2 class="sg-panel-title">Content fits &mdash; no scrollbar</h2>
+        <p class="sg-panel-text">
+          This area never overflows, so no scrollbar is shown. With
+          <code>stable</code> or <code>both-edges</code> the gutter is still reserved &mdash; look
+          at the tinted strip on the edge and the measured content width below.
+        </p>
+        <div class="sg-scroll-area" [style.scrollbar-gutter]="selectedMode().id">
+          <article class="sg-card" #shortCard>Short content</article>
+        </div>
+        <p class="sg-measure">
+          Content width: <strong>{{ shortContentWidth() }}px</strong>
+        </p>
+      </div>
+
+      <div class="sg-panel">
+        <h2 class="sg-panel-title">Content overflows &mdash; scrollbar shown</h2>
+        <p class="sg-panel-text">
+          This area always overflows, so a scrollbar is always visible. Scroll it to compare how
+          much room is left for the content itself.
+        </p>
+        <div class="sg-scroll-area" [style.scrollbar-gutter]="selectedMode().id">
+          <article class="sg-card" #longCard>
+            <p>
+              Scroll down. The scrollbar takes space away from the content area &mdash; or, with
+              <code>stable</code>, it sits inside the gutter that was reserved for it from the
+              start.
+            </p>
+            <p>
+              Switch between <code>auto</code>, <code>stable</code> and
+              <code>both-edges</code> above and watch the measured content width of both panels
+              change.
+            </p>
+            <p>
+              The end! Scroll back up to try the other values again and see how the gutter affects
+              the layout.
+            </p>
+          </article>
+        </div>
+        <p class="sg-measure">
+          Content width: <strong>{{ longContentWidth() }}px</strong>
+        </p>
+      </div>
+    </div>
+
+    <ul class="sg-notes">
+      <li>
+        The gutter only affects classic (non-overlay) scrollbars. On systems with overlay scrollbars
+        there is no gutter to reserve, so the property has no visible effect.
+      </li>
+      <li>
+        It works on any scroll container, not just
+        <code>html</code>/<code>body</code> &mdash; using it on <code>body</code> is the common way
+        to prevent the whole page from shifting when its scrollbar appears.
+      </li>
+      <li>
+        <code>both-edges</code> is useful when content is centered or symmetric: reserving space on
+        both sides keeps it perfectly balanced regardless of which side a scrollbar appears on.
+      </li>
+    </ul>
+  </div>
+</section>

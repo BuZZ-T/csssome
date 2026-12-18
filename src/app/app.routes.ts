@@ -19,6 +19,7 @@ import { ProgressFunctionDemo } from './demos/progress-function/progress-functio
 import { ScrollBehaviorDemo } from './demos/scroll-behavior/scroll-behavior';
 import { ScrollSnap } from './demos/scroll-snap/scroll-snap';
 import { ScrollStateDemo } from './demos/scroll-state/scroll-state';
+import { ScrollbarGutterDemo } from './demos/scrollbar-gutter/scrollbar-gutter';
 import { ViewTransitionDemo } from './demos/view-transition/view-transition';
 
 /**
@@ -132,6 +133,12 @@ export const DEMOS: DemoDefinition[] = [
     label: 'Scroll State',
     cssProperty: '@container scroll-state()',
     component: ScrollStateDemo,
+  },
+  {
+    id: 'scrollbar-gutter',
+    label: 'Scrollbar Gutter',
+    cssProperty: 'scrollbar-gutter',
+    component: ScrollbarGutterDemo,
   },
   {
     id: 'shape-outside',

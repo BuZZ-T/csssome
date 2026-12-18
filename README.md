@@ -23,6 +23,7 @@ Live demo: https://buzz-t.github.io/cssssome
 - **Scroll Behavior** — smooth versus instant scrolling with `scroll-behavior`.
 - **Scroll Snap** — snap-scrolling demo with `scroll-snap-type`.
 - **Scroll State** — respond to sticky positioning state using `@container scroll-state()`.
+- **Scrollbar Gutter** — reserve space for scrollbars with `scrollbar-gutter` so layouts don't shift.
 - **Shape Outside** — wrapped text around a transparent image using `shape-outside`.
 - **View Transition** — CSS-only cross-document transitions using `@view-transition`, `::view-transition-old` and `::view-transition-new` (no JavaScript).
 
