@@ -1,5 +1,31 @@
 <div class="layout">
-  <aside class="layout__nav">
+  <header class="topbar">
+    <button
+      class="topbar__toggle"
+      type="button"
+      (click)="toggleNav()"
+      [attr.aria-expanded]="navOpen()"
+      aria-controls="app-nav"
+      aria-label="Toggle navigation"
+    >
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+        <path
+          d="M3 6h18M3 12h18M3 18h18"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          fill="none"
+        />
+      </svg>
+    </button>
+    <span class="topbar__logo">CSS<span class="topbar__logo-accent">some</span></span>
+  </header>
+
+  @if (navOpen()) {
+    <div class="layout__backdrop" (click)="closeNav()"></div>
+  }
+
+  <aside class="layout__nav" id="app-nav" [class.layout__nav--open]="navOpen()">
     <app-nav [entries]="demos" />
   </aside>
   <main class="layout__content">
